@@ -27,8 +27,7 @@
                 filtering.Filter?.StreetNameName,
                 filtering.Filter?.NisCode,
                 filtering.Filter?.MunicipalityName,
-                filtering.Filter?.Status,
-                filtering.Filter?.IsInFlemishRegion);
+                filtering.Filter?.Status);
 
             return new TotaalAantalResponse
             {

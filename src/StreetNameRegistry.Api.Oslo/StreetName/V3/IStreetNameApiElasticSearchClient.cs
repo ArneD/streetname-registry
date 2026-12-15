@@ -21,7 +21,6 @@ namespace StreetNameRegistry.Api.Oslo.StreetName.V3
             string? nisCode,
             string? municipalityName,
             string? status,
-            bool? inFlemishRegion,
             int? from,
             int? size);
 
@@ -29,8 +28,7 @@ namespace StreetNameRegistry.Api.Oslo.StreetName.V3
             string? streetName,
             string? nisCode,
             string? municipalityName,
-            string? status,
-            bool? inFlemishRegion);
+            string? status);
     }
 
     public sealed class StreetNameApiElasticSearchClient : IStreetNameApiElasticSearchClient
@@ -52,7 +50,6 @@ namespace StreetNameRegistry.Api.Oslo.StreetName.V3
             string? nisCode,
             string? municipalityName,
             string? status,
-            bool? inFlemishRegion,
             int? from,
             int? size)
         {
@@ -73,7 +70,7 @@ namespace StreetNameRegistry.Api.Oslo.StreetName.V3
                         new FieldSort { Order = SortOrder.Asc })
                 });
 
-                var query = FilterList(streetName, nisCode, municipalityName, status, inFlemishRegion, parsedStatus);
+                var query = FilterList(streetName, nisCode, municipalityName, status, parsedStatus);
                 if (query is not null)
                     descriptor.Query(query);
             });
@@ -90,8 +87,7 @@ namespace StreetNameRegistry.Api.Oslo.StreetName.V3
             string? streetName,
             string? nisCode,
             string? municipalityName,
-            string? status,
-            bool? inFlemishRegion)
+            string? status)
         {
             object? parsedStatus = null;
             if (!string.IsNullOrEmpty(status) && !Enum.TryParse(typeof(StraatnaamStatus), status, true, out parsedStatus))
@@ -101,7 +97,7 @@ namespace StreetNameRegistry.Api.Oslo.StreetName.V3
 
             var countResponse = await ElasticsearchClient.CountAsync<StreetNameListDocument>(IndexAlias, descriptor =>
             {
-                var query = FilterList(streetName, nisCode, municipalityName, status, inFlemishRegion, parsedStatus);
+                var query = FilterList(streetName, nisCode, municipalityName, status, parsedStatus);
                 if (query is not null)
                     descriptor.Query(query);
             });
@@ -119,14 +115,12 @@ namespace StreetNameRegistry.Api.Oslo.StreetName.V3
             string? nisCode,
             string? municipalityName,
             string? status,
-            bool? inFlemishRegion,
             object? parsedStatus)
         {
             if (!string.IsNullOrEmpty(streetName)
                 || !string.IsNullOrEmpty(nisCode)
                 || !string.IsNullOrEmpty(municipalityName)
-                || !string.IsNullOrEmpty(status)
-                || inFlemishRegion.HasValue)
+                || !string.IsNullOrEmpty(status))
             {
                 return new QueryDescriptor<StreetNameListDocument>()
                     .Bool(b =>
@@ -164,13 +158,6 @@ namespace StreetNameRegistry.Api.Oslo.StreetName.V3
                             filterConditions.Add(m => m.Term(t => t
                                 .Field($"{ToCamelCase(nameof(StreetNameListDocument.Status))}"!)
                                 .Value(Enum.GetName(addressStatus)!)));
-                        }
-
-                        if (inFlemishRegion.HasValue)
-                        {
-                            filterConditions.Add(m => m.Term(t => t
-                                .Field($"{ToCamelCase(nameof(StreetNameListDocument.Municipality))}.{ToCamelCase(nameof(StreetNameListDocument.Municipality.IsInFlemishRegion))}"!)
-                                .Value(inFlemishRegion.Value)));
                         }
 
                         b.Filter(filterConditions.ToArray());

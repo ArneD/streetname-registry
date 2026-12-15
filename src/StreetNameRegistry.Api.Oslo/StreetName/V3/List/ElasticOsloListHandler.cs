@@ -44,7 +44,6 @@
                 filtering.Filter?.NisCode,
                 filtering.Filter?.MunicipalityName,
                 filtering.Filter?.Status,
-                filtering.Filter?.IsInFlemishRegion,
                 from: pagination.Offset,
                 size: pagination.Limit);
 
