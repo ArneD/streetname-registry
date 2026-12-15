@@ -1,3 +1,11 @@
+## [6.3.1](https://github.com/informatievlaanderen/streetname-registry/compare/v6.3.0...v6.3.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **oslo:** add type to links ([73b56b9](https://github.com/informatievlaanderen/streetname-registry/commit/73b56b9383d90a53d16d0eaa5d7fe4c39b844ba1))
+* **oslo:** list streetname output empty homoniem as [] ([ba7dbac](https://github.com/informatievlaanderen/streetname-registry/commit/ba7dbacfdda2eb517efba9b2f6a158208cc38ace))
+
 # [6.3.0](https://github.com/informatievlaanderen/streetname-registry/compare/v6.2.1...v6.3.0) (2026-12-15)
 
 
