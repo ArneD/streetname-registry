@@ -80,7 +80,7 @@ namespace StreetNameRegistry.Api.Oslo.StreetName.V3.List
         /// <summary>
         /// De homoniem-toevoegingen aan de straatnaam in verschillende talen.
         /// </summary>
-        [JsonProperty("homoniemToevoeging", Order = 5, NullValueHandling = NullValueHandling.Ignore, Required = Required.Default, DefaultValueHandling = DefaultValueHandling.Ignore)]
+        [JsonProperty("homoniemToevoeging", Order = 5, Required = Required.DisallowNull)]
         public List<GeografischeNaam> HomoniemToevoegingen { get; set; }
 
         /// <summary>
@@ -103,7 +103,7 @@ namespace StreetNameRegistry.Api.Oslo.StreetName.V3.List
             Straatnamen = new List<GeografischeNaam>(geografischeNamen);
             StraatnaamStatus = new StraatnaamStatus(status);
 
-            if (homoniemToevoegingen != null)            
+            if (homoniemToevoegingen != null)
                 HomoniemToevoegingen = new List<GeografischeNaam>(homoniemToevoegingen);
         }
     }
