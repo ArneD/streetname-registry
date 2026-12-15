@@ -190,6 +190,9 @@ namespace StreetNameRegistry.Api.Oslo.StreetName.V3.Detail
     /// </summary>
     public class StreetNameDetailOsloV3ResponseLinks
     {
+        [JsonProperty(PropertyName = "@type", Required = Required.DisallowNull, Order = 0)]
+        public string Type => "Links";
+
         [JsonProperty("self", Required = Required.DisallowNull)]
         public Link Self { get; set; }
 
