@@ -1,3 +1,10 @@
+# [6.3.0](https://github.com/informatievlaanderen/streetname-registry/compare/v6.2.1...v6.3.0) (2026-12-15)
+
+
+### Features
+
+* **oslo:** remove gewest filter ([bb9ad14](https://github.com/informatievlaanderen/streetname-registry/commit/bb9ad147b4c312234cca2c01c29c7d3341979614))
+
 ## [6.2.1](https://github.com/informatievlaanderen/streetname-registry/compare/v6.2.0...v6.2.1) (2026-12-02)
 
 
